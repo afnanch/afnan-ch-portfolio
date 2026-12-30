@@ -241,6 +241,7 @@ p:last-child{margin-bottom:0}
 .player{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9;
   border:1px solid var(--line-d)}
 .player img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.9)}
+.player video{width:100%;height:100%;object-fit:cover;display:block}
 .player.poster img{opacity:1;filter:none}
 .player.poster{background:#0b0b0c}
 .player .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:clamp(16px,3vw,32px);
@@ -469,7 +470,7 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
         the preview site serves today.
       </p>
       <div class="clips reveal">
-        <figure class="clip"><video src="vertex/video/floor-1.mp4" poster="vertex/assets/clip-1.jpg" muted loop playsinline autoplay preload="metadata" poster="vertex/assets/slide-0.jpg"></video><figcaption>Floor clip 1</figcaption></figure>
+        <figure class="clip"><video src="vertex/video/floor-1.mp4" poster="vertex/assets/clip-1.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Floor clip 1</figcaption></figure>
         <figure class="clip"><video src="vertex/video/floor-2.mp4" poster="vertex/assets/clip-2.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Floor clip 2</figcaption></figure>
         <figure class="clip"><video src="vertex/video/floor-3.mp4" poster="vertex/assets/clip-3.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Floor clip 3</figcaption></figure>
       </div>
@@ -752,25 +753,11 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
           <h3>The build, running on a loop</h3>
           <div class="facts" style="margin-top:12px"><span>Plays on its own</span><span>Muted</span><span>No controls</span><span>Loops</span></div>
         </div>
-        <span class="pill draft">File needed</span>
       </div>
       <div class="player" style="aspect-ratio:16/9">
-        <div class="ov">
-          <div>
-            <span class="tag">Video file not supplied</span>
-            <p>A short screen loop of the AI video being made: the code on one side, the render on the other,
-            running by itself with no buttons.</p>
-          </div>
-        </div>
+        <video src="vertex/video/vertex-ai-build-loop.mp4" muted loop playsinline autoplay preload="auto"
+               aria-label="Silent looping screen recording of the AI video being built"></video>
       </div>
-      <div class="pnote">
-        <span class="tag">Video file not supplied</span>
-        <code>vertex-ai-build-loop.mp4</code>
-      </div>
-      <p class="small slate" style="margin-top:16px;max-width:64ch">
-        When the file lands it goes here as a silent loop, autoplaying, with no controls and no poster frame to
-        click: it starts on its own and keeps going while the page is open.
-      </p>
     </div>
 
     <div class="vblock">
@@ -833,8 +820,9 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
       <div class="small">
         <strong>Why this section is thin.</strong> Everything else on this page comes from the December report.
         The AI video work does not appear in it at all, so nothing here can be checked against a written source:
-        the avatar, the cuts and the loop are his words to me, and the frames and the file are still missing.
-        Send the four things listed above and the section fills in the same way the rest of the page did.
+        the avatar and the cuts are his words to me, and the frames and the cuts list are still missing. The loop
+        itself is his own file, playing above. Send the two things still listed above and the section fills in the
+        same way the rest of the page did.
       </div>
     </div>
   </div>
@@ -884,7 +872,7 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
           <li>About 6 short clips: stained ceiling or damp wall, bathroom, roof coating, workers on site.</li>
           <li>Confirmation that the floor photos we used are all Vertex’s own work.</li>
           <li>A larger original logo file, the current one is small.</li>
-          <li>The AI video set: the build loop, the avatar from its angles, and the cuts list.</li>
+          <li>The AI video set: the avatar from its angles and the cuts list.</li>
         </ul>
       </div>
       <div class="reveal" style="--d:110ms">
