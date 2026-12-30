@@ -108,6 +108,9 @@ p:last-child{margin-bottom:0}
   .topbar .meta{font-size:.7rem;letter-spacing:0;white-space:nowrap}
   .topbar .meta a{margin:0 1px}
 }
+@media(max-width:560px){
+  .topbar .meta:not(.hide){display:none}
+}
 .scroll-cue{display:flex;align-items:center;gap:10px;margin-top:clamp(26px,5vh,44px);color:var(--slate-l);
   font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .scroll-cue .bar{width:44px;height:1px;background:currentColor;position:relative;overflow:hidden}
@@ -259,6 +262,17 @@ p:last-child{margin-bottom:0}
 .filmstrip figure{margin:0}
 .filmstrip img{border-radius:10px;width:100%}
 .filmstrip figcaption{font-size:.72rem;color:var(--slate-l);margin-top:8px}
+
+.ptab{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:clamp(16px,2.5vh,22px)}
+.ptab th{text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line-d);color:var(--paper);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.ptab td{padding:12px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--slate-l);vertical-align:top;line-height:1.5}
+.ptab td:first-child{color:var(--paper);font-weight:600}
+.anglegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);margin-top:clamp(18px,3vh,26px)}
+.anglegrid figure{margin:0}
+.angleph{aspect-ratio:3/4;border-radius:14px;border:1px dashed rgba(255,255,255,.2);display:grid;place-items:center;
+  background:rgba(255,255,255,.03);font-size:.72rem;color:var(--slate-l);text-align:center;padding:12px;line-height:1.4}
+.anglegrid figcaption{font-size:.72rem;color:var(--slate-l);margin-top:8px;text-align:center}
+@media(max-width:760px){.anglegrid{grid-template-columns:repeat(2,1fr)}}
 .vblock+.vblock{margin-top:clamp(56px,10vh,110px);padding-top:clamp(40px,7vh,70px);border-top:1px solid var(--line-d)}
 .vhead{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start;margin-bottom:clamp(20px,3vh,30px)}
 .vhead .facts{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:var(--slate-l)}
@@ -302,7 +316,7 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
 <header class="topbar">
   <div class="mark"><span class="dot"></span>Vertex Build &amp; Coats</div>
   <div class="meta hide">Work report, December 2026</div>
-  <div class="meta"><a href="#website">Website</a> &nbsp;·&nbsp; <a href="#instagram">Instagram</a> &nbsp;·&nbsp; <a href="#video">Video</a> &nbsp;·&nbsp; <a href="#needs">Next</a></div>
+  <div class="meta"><a href="#website">Website</a> &nbsp;·&nbsp; <a href="#instagram">Instagram</a> &nbsp;·&nbsp; <a href="#video">Video</a> &nbsp;·&nbsp; <a href="#aivideo">AI video</a> &nbsp;·&nbsp; <a href="#needs">Next</a></div>
 </header>
 
 <main>
@@ -576,6 +590,34 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
         <p class="small" style="margin-top:14px;color:var(--slate-l)">Per-poster edit notes (type sizes, crops, retouching, export sizes) are not written down in the December report. If you want that recipe per poster, it has to come from the working files.</p>
       </div>
     </div>
+
+    <div class="eyebrow reveal" style="margin-top:clamp(44px,8vh,80px)">Poster by poster</div>
+    <h3 class="reveal" style="margin-top:14px">The six in the grid, and what is behind each one.</h3>
+    <p class="small slate reveal" style="max-width:62ch;margin-top:14px">
+      Every poster in the series is built from the same parts: a small series label, a serif headline, an italic
+      subline, the photo held in an arched window, the logo lockup, and the site address along the bottom edge.
+      What changes between them is the colour, the photograph and the words.
+    </p>
+    <table class="ptab reveal">
+      <thead><tr><th>Poster</th><th>Series label</th><th>Subline</th><th>Edits recorded</th></tr></thead>
+      <tbody>
+        <tr><td>Floors that shine</td><td>Flooring &amp; epoxy</td><td>for years to come</td><td>Not recorded</td></tr>
+        <tr><td>Rain stays outside</td><td>Waterproofing</td><td>all monsoon long</td><td>Not recorded</td></tr>
+        <tr><td>Every line perfect</td><td>Tile works</td><td>laid with care</td><td>Not recorded</td></tr>
+        <tr><td>Colour that protects</td><td>Waterproofing &amp; roofing</td><td>inside and out</td><td>Not recorded</td></tr>
+        <tr><td>Aligned. Levelled. Finished.</td><td>Tile works</td><td>a floor that reads as one surface</td><td>Not recorded</td></tr>
+        <tr><td>Monsoon-proof your roof</td><td>Waterproofing &amp; roofing</td><td>before the rains come</td><td>Not recorded</td></tr>
+      </tbody>
+    </table>
+    <div class="note draft reveal" style="margin-top:22px;color:var(--paper)">
+      <span class="mk">!</span>
+      <div class="small">
+        The <strong>Edits recorded</strong> column is empty on purpose. The December report describes the carousel
+        system and the poster types, but it does not record what was done to any single poster: the typeface and
+        sizes, the crop, the retouching, the export size. Those live in the working files. Send the working file or
+        a screenshot of the layers for any poster above and that row fills in properly rather than being guessed.
+      </div>
+    </div>
   </div>
 </section>
 
@@ -693,7 +735,112 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
   </div>
 </section>
 
-<!-- 08 FORM + MAPS -->
+<!-- 08 AI VIDEO -->
+<section class="pad" id="aivideo">
+  <div class="wrap">
+    <div class="eyebrow reveal">AI video</div>
+    <h2 class="reveal" style="margin-top:16px;max-width:26ch">The video that was written, not edited.</h2>
+    <p class="lede slate reveal" style="margin-top:22px;max-width:62ch">
+      This one was not cut in a timeline. The shots, the timing and the avatar’s performance are set in code, and
+      the code renders the file. Change a line and the video changes; render it again and you get the same result.
+      That is the difference worth showing: not an editor with a hundred clips, a script that produces them.
+    </p>
+
+    <div class="vblock reveal" style="margin-top:clamp(40px,7vh,70px)">
+      <div class="vhead">
+        <div>
+          <h3>The build, running on a loop</h3>
+          <div class="facts" style="margin-top:12px"><span>Plays on its own</span><span>Muted</span><span>No controls</span><span>Loops</span></div>
+        </div>
+        <span class="pill draft">File needed</span>
+      </div>
+      <div class="player" style="aspect-ratio:16/9">
+        <div class="ov">
+          <div>
+            <span class="tag">Video file not supplied</span>
+            <p>A short screen loop of the AI video being made: the code on one side, the render on the other,
+            running by itself with no buttons.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pnote">
+        <span class="tag">Video file not supplied</span>
+        <code>vertex-ai-build-loop.mp4</code>
+      </div>
+      <p class="small slate" style="margin-top:16px;max-width:64ch">
+        When the file lands it goes here as a silent loop, autoplaying, with no controls and no poster frame to
+        click: it starts on its own and keeps going while the page is open.
+      </p>
+    </div>
+
+    <div class="vblock">
+      <div class="vhead">
+        <div>
+          <h3>Which avatar, from every angle</h3>
+          <div class="facts" style="margin-top:12px"><span>One avatar</span><span>Photographed from several angles</span></div>
+        </div>
+        <span class="pill draft">Files needed</span>
+      </div>
+      <p class="small slate" style="max-width:64ch">
+        The video uses an avatar rather than a presenter, and the avatar was photographed from several angles so the
+        code has more than one face to work from. Its name and where it came from are not in the December report and
+        not in anything I hold, so they are left blank here rather than guessed.
+      </p>
+      <div class="anglegrid">
+        <figure><div class="angleph">Angle 1<br>photo needed</div><figcaption>Front</figcaption></figure>
+        <figure><div class="angleph">Angle 2<br>photo needed</div><figcaption>Three-quarter</figcaption></figure>
+        <figure><div class="angleph">Angle 3<br>photo needed</div><figcaption>Profile</figcaption></figure>
+        <figure><div class="angleph">Angle 4<br>photo needed</div><figcaption>Turned away</figcaption></figure>
+      </div>
+      <div class="pnote">
+        <span class="tag">Files needed</span>
+        <code>vertex-avatar-01.jpg</code> <code>vertex-avatar-02.jpg</code> <code>vertex-avatar-03.jpg</code> <code>vertex-avatar-04.jpg</code>
+      </div>
+      <p class="small slate" style="margin-top:16px;max-width:64ch">
+        Four angles is a layout choice, not a claim: if he sends three, or six, the row takes them.
+      </p>
+    </div>
+
+    <div class="vblock">
+      <div class="vhead">
+        <div>
+          <h3>Which cuts were used</h3>
+          <div class="facts" style="margin-top:12px"><span>Cuts set in code</span><span>Each one a line in the script</span></div>
+        </div>
+        <span class="pill draft">List needed</span>
+      </div>
+      <p class="small slate" style="max-width:64ch">
+        Because the video is written rather than edited, a cut is a line in the script rather than a drag on a
+        timeline. The list below is the shape it will take; the actual cuts, what each one does and where it lands
+        have to come from his working file. I am not going to describe shots I have not seen.
+      </p>
+      <table class="ptab">
+        <thead><tr><th>Cut</th><th>What it does</th><th>Where it lands</th></tr></thead>
+        <tbody>
+          <tr><td>Cut 1</td><td>To be filled from the script</td><td>To be filled</td></tr>
+          <tr><td>Cut 2</td><td>To be filled from the script</td><td>To be filled</td></tr>
+          <tr><td>Cut 3</td><td>To be filled from the script</td><td>To be filled</td></tr>
+        </tbody>
+      </table>
+      <div class="pnote" style="margin-top:18px">
+        <span class="tag">Files needed</span>
+        <code>vertex-ai-script</code> <span class="small slate">or a screenshot of the cuts list</span>
+      </div>
+    </div>
+
+    <div class="note draft reveal" style="margin-top:clamp(34px,6vh,54px);color:var(--paper)">
+      <span class="mk">!</span>
+      <div class="small">
+        <strong>Why this section is thin.</strong> Everything else on this page comes from the December report.
+        The AI video work does not appear in it at all, so nothing here can be checked against a written source:
+        the avatar, the cuts and the loop are his words to me, and the frames and the file are still missing.
+        Send the four things listed above and the section fills in the same way the rest of the page did.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 FORM + MAPS -->
 <section class="pad light" id="form">
   <div class="wrap">
     <div class="eyebrow reveal">Enquiry form and Google Maps</div>
@@ -724,11 +871,11 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
   </div>
 </section>
 
-<!-- 09 NEEDS -->
+<!-- 10 NEEDS -->
 <section class="pad" id="needs">
   <div class="wrap">
     <div class="eyebrow reveal">What we need from Vertex to finish</div>
-    <h2 class="reveal" style="margin-top:16px;max-width:22ch">Four things from your side.</h2>
+    <h2 class="reveal" style="margin-top:16px;max-width:24ch">Five things from your side.</h2>
     <div class="needs" style="margin-top:clamp(32px,5vh,52px)">
       <div class="reveal">
         <h3>Photos and clips</h3>
@@ -737,6 +884,7 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
           <li>About 6 short clips: stained ceiling or damp wall, bathroom, roof coating, workers on site.</li>
           <li>Confirmation that the floor photos we used are all Vertex’s own work.</li>
           <li>A larger original logo file, the current one is small.</li>
+          <li>The AI video set: the build loop, the avatar from its angles, and the cuts list.</li>
         </ul>
       </div>
       <div class="reveal" style="--d:110ms">
@@ -752,7 +900,7 @@ html:not(.js) .reveal,html:not(.js) .line-mask>span,html:not(.js) .fade-in{opaci
   </div>
 </section>
 
-<!-- 10 COLOUR GUIDE -->
+<!-- 11 COLOUR GUIDE -->
 <section class="pad light" id="colour">
   <div class="wrap">
     <div class="eyebrow reveal">Colour guide</div>
